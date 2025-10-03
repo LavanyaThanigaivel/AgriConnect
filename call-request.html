@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Request System</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client/dist/socket.io.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #22e7c0, #00130b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    .form-container {
+      background: #004d40;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    .form-container h1 {
+      margin-bottom: 20px;
+      color: black;
+    }
+    .form-container input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+    .form-container button {
+      background-color: #00c853;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .form-container button:hover {
+      background-color: #009624;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Consultation Request Form</h1>
+    <form id="callRequestForm">
+      <input type="text" id="username" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Email ID" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <input type="text" id="address" placeholder="Address" required />
+      <input type="text" id="issueDescription" placeholder="Describe your issue" required />
+      <button type="submit">Request Call</button>
+    </form>
+  </div>
+
+  <script>
+    // Connect to the socket.io server
+    const socket = io('http://localhost:3000');
+
+    const form = document.getElementById('callRequestForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const issueDescription = document.getElementById('issueDescription').value;
+
+      const requestData = {
+        farmerId: '123', // dummy farmerId for now
+        username,
+        email,
+        phone,
+        address,
+        issueDescription
+      };
+
+      // Emit the call request data to the server
+      socket.emit('new-call-request', requestData);
+
+      console.log('Request Data Sent:', requestData); // Log request data for debugging
+
+      // Show success message and reset form
+      alert('Thank you! Your request has been recorded. Our experts will contact you soon.');
+      form.reset();
+    });
+
+    // Listen for new call request notifications from the server
+    socket.on('new-call-request-notification', (requestData) => {
+      console.log('New call request received:', requestData);
+    });
+
+    // Listen for status updates from the server
+    socket.on('update-call-status', (updatedRequest) => {
+      console.log('Call request status updated:', updatedRequest);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "farmerId": "123",
+  "expertId": "456",  // Optional (could be assigned later)
+  "username": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "9876543210",
+  "address": "123 Main Street",
+  "issueDescription": "Farmer facing pest infestation.",
+  "status": "pending",
+  "createdAt": "2025-04-27T10:00:00Z"
+}
+
+  

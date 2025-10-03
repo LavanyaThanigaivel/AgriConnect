@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crop Suggestion - AgriConnect</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #22e7c0, #00130b);
+      color: white;
+    }
+
+    header {
+      background: rgba(20, 56, 51, 0.45);
+      backdrop-filter: blur(12px);
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-radius: 0 0 20px 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 3rem auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: 600;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #eee;
+    }
+
+    button {
+      margin-top: 2rem;
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: white;
+      color: #143833;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #eee;
+    }
+
+    .result {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      font-size: 1.1rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #143833;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 3rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Crop Suggestion</h1>
+  </header>
+
+  <div class="container">
+    <h2>Get Smart Crop Suggestions</h2>
+    <label for="soil">Select Soil Type:</label>
+    <select id="soil">
+      <option value="red">Red Soil</option>
+      <option value="black">Black Soil</option>
+      <option value="alluvial">Alluvial Soil</option>
+      <option value="laterite">Laterite Soil</option>
+    </select>
+
+    <label for="season">Select Season:</label>
+    <select id="season">
+      <option value="summer">Summer</option>
+      <option value="monsoon">Monsoon</option>
+      <option value="winter">Winter</option>
+    </select>
+
+    <label for="location">Enter Your District:</label>
+    <input type="text" id="location" placeholder="e.g. Coimbatore" />
+
+    <button onclick="suggestCrop()">Suggest Crop</button>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <footer>© 2025 AgriConnect. All Rights Reserved.</footer>
+
+  <script>
+    function suggestCrop() {
+      const soil = document.getElementById("soil").value;
+      const season = document.getElementById("season").value;
+      const location = document.getElementById("location").value.trim().toLowerCase();
+      const resultBox = document.getElementById("resultBox");
+
+      let crop = "Rice";
+
+      if (soil === "black" && season === "monsoon") {
+        crop = "Cotton, Soybean";
+      } else if (soil === "red" && season === "summer") {
+        crop = "Millets, Groundnut";
+      } else if (soil === "alluvial") {
+        crop = "Wheat, Sugarcane, Rice";
+      } else if (soil === "laterite") {
+        crop = "Cashew, Coffee";
+      }
+
+      if (location.includes("nilgiri")) {
+        crop = "Tea, Coffee";
+      }
+
+      resultBox.innerHTML = `<strong>Recommended Crops:</strong> ${crop}`;
+      resultBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>

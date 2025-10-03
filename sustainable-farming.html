@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sustainable Farming Tracker - AgriConnect</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #22e7c0, #00130b);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(20, 56, 51, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      border-radius: 0 0 20px 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    input, button {
+      padding: 0.5rem 1rem;
+      margin: 1rem 0;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #fff;
+    }
+
+    button {
+      background: #143833;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #f0f0f0;
+    }
+
+    .sow-guide ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .sow-guide li {
+      background: rgba(93, 156, 141, 0.35);
+      border-radius: 10px;
+      margin: 0.5rem 0;
+      padding: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #143833;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sustainable Farming Tracker - AgriConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="crop-suggestion.html">Crop Suggestion</a>
+      <a href="buy-equipment.html">Buy Equipment</a>
+      <a href="learn-farming.html">Learn Farming</a>
+      <a href="consultation.html">Get Consultation</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Water Usage</h2>
+      <label for="water">Amount of water used (liters):</label>
+      <input type="number" id="water" placeholder="Enter amount of water">
+    </section>
+
+    <section class="section">
+      <h2>Fertilizer Usage</h2>
+      <label for="fertilizer">Amount of fertilizer used (kg):</label>
+      <input type="number" id="fertilizer" placeholder="Enter amount of fertilizer">
+    </section>
+
+    <section class="section">
+      <h2>Pesticide Usage</h2>
+      <label for="pesticide">Amount of pesticide used (liters):</label>
+      <input type="number" id="pesticide" placeholder="Enter amount of pesticide">
+    </section>
+
+    <section class="section">
+      <h2>Waste Management</h2>
+      <label for="waste">Amount of waste generated (kg):</label>
+      <input type="number" id="waste" placeholder="Enter amount of waste">
+    </section>
+
+    <section class="section">
+      <h2>Sustainability Score</h2>
+      <button onclick="calculateSustainability()">Calculate Sustainability</button>
+      <div class="result" id="sustainabilityResult"></div>
+    </section>
+
+    <section class="sow-guide section">
+      <h2>Best Crops for Tamil Nadu</h2>
+      <ul>
+        <li>Rice: Ideal for all regions with good irrigation systems.</li>
+        <li>Groundnut: Grows well in dry, sandy soils.</li>
+        <li>Chili: Suitable for the southern and western regions.</li>
+        <li>Tomato: Thrives in moderate temperature areas.</li>
+        <li>Coconut: Best for coastal areas with high humidity.</li>
+        <li>Banana: Grows well in tropical climates with sufficient rainfall.</li>
+        <li>Brinjal: Prefers warm climates and loamy soil.</li>
+        <!-- Add more crops as per need -->
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 AgriConnect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function calculateSustainability() {
+      const water = parseInt(document.getElementById("water").value);
+      const fertilizer = parseInt(document.getElementById("fertilizer").value);
+      const pesticide = parseInt(document.getElementById("pesticide").value);
+      const waste = parseInt(document.getElementById("waste").value);
+
+      // Simple sustainability score calculation
+      let sustainabilityScore = 100;
+
+      // Adjust score based on input values
+      sustainabilityScore -= (water * 0.1);
+      sustainabilityScore -= (fertilizer * 0.2);
+      sustainabilityScore -= (pesticide * 0.3);
+      sustainabilityScore -= (waste * 0.4);
+
+      let resultMessage = "";
+      if (sustainabilityScore < 40) {
+        resultMessage = "⚠️ Your farming practices need serious improvement! Focus on sustainability!";
+      } else if (sustainabilityScore < 70) {
+        resultMessage = "🙂 You're on the right track, but there's room for improvement in sustainability.";
+      } else {
+        resultMessage = "🌱 Excellent! You're doing great with sustainable farming practices!";
+      }
+
+      document.getElementById("sustainabilityResult").innerText = resultMessage;
+    }
+  </script>
+</body>
+</html>

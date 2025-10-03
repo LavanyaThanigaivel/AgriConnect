@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Farming - AgriConnect</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #22e7c0, #00130b);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(20, 56, 51, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      border-radius: 0 0 20px 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .tips, .quiz, .videos, .tricks {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .quiz input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+
+    .quiz button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+      color: #143833;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #143833;
+      color: white;
+    }
+
+    .tricks ul {
+      list-style: circle;
+      padding-left: 1.5rem;
+    }
+
+    .tricks li {
+      margin-bottom: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Learn Farming - AgriConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="crop-suggestion.html">Crop Suggestion</a>
+      <a href="buy-equipment.html">Buy Equipment</a>
+      <a href="consultation.html">Get Consultation</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tips">
+      <h2>🌱 Farming Tip of the Day</h2>
+      <p>Always test your soil before planting to choose the right crop and fertilizer!</p>
+    </section>
+
+    <section class="tricks">
+      <h2>💡 Best 20 Farming Tricks You Should Know</h2>
+      <ul>
+        <li>Use organic compost to enrich soil naturally.</li>
+        <li>Rotate crops every season to prevent soil depletion.</li>
+        <li>Use drip irrigation to conserve water.</li>
+        <li>Start a compost pit for farm waste.</li>
+        <li>Use neem oil to control pests safely.</li>
+        <li>Plant marigolds near crops to repel insects.</li>
+        <li>Practice intercropping for better land use.</li>
+        <li>Choose native seeds for better adaptation.</li>
+        <li>Use shade nets for nursery protection.</li>
+        <li>Install solar panels for energy needs.</li>
+        <li>Apply mulch to retain soil moisture.</li>
+        <li>Grow nitrogen-fixing plants like legumes.</li>
+        <li>Follow lunar cycles for planting (traditional method).</li>
+        <li>Use cow dung as natural manure.</li>
+        <li>Conduct soil tests annually.</li>
+        <li>Harvest rainwater for later use.</li>
+        <li>Use vertical farming for small spaces.</li>
+        <li>Keep farm records and expenses digitally.</li>
+        <li>Use weather apps to schedule farming activities.</li>
+        <li>Connect with local Krishi Vigyan Kendras for support.</li>
+      </ul>
+    </section>
+
+    <section class="videos">
+      <h2>🎥 Learn by Watching</h2>
+      <div class="video-grid">
+        <iframe src="https://www.youtube.com/embed/UoC2K5H9OeY" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/eS7Wz2Z3sJY" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/Rw6ABfRukQk" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/BO3Etx9KKo8" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/2hZQdtRQVIo" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/sbP9WuwXlC8" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="quiz">
+      <h2>Are You Ready to Be a Farmer?</h2>
+      <form id="quizForm">
+        <label>1. Do you know your soil type?</label>
+        <input type="radio" name="q1" value="1"> Yes
+        <input type="radio" name="q1" value="0"> No
+
+        <label>2. Can you identify common crop diseases?</label>
+        <input type="radio" name="q2" value="1"> Yes
+        <input type="radio" name="q2" value="0"> No
+
+        <label>3. Have you ever used a fertilizer (organic/inorganic)?</label>
+        <input type="radio" name="q3" value="1"> Yes
+        <input type="radio" name="q3" value="0"> No
+
+        <label>4. Do you understand how irrigation systems work?</label>
+        <input type="radio" name="q4" value="1"> Yes
+        <input type="radio" name="q4" value="0"> No
+
+        <label>5. Do you know the crop season for your region?</label>
+        <input type="radio" name="q5" value="1"> Yes
+        <input type="radio" name="q5" value="0"> No
+
+        <label>6. Are you comfortable working in outdoor conditions for long hours?</label>
+        <input type="radio" name="q6" value="1"> Yes
+        <input type="radio" name="q6" value="0"> No
+
+        <label>7. Do you know what crop rotation is and why it's important?</label>
+        <input type="radio" name="q7" value="1"> Yes
+        <input type="radio" name="q7" value="0"> No
+
+        <label>8. Can you handle pests without overusing chemicals?</label>
+        <input type="radio" name="q8" value="1"> Yes
+        <input type="radio" name="q8" value="0"> No
+
+        <label>9. Have you ever managed a small garden or farm plot?</label>
+        <input type="radio" name="q9" value="1"> Yes
+        <input type="radio" name="q9" value="0"> No
+
+        <label>10. Do you follow weather updates to plan farming tasks?</label>
+        <input type="radio" name="q10" value="1"> Yes
+        <input type="radio" name="q10" value="0"> No
+
+        <button type="button" onclick="calculateScore()">Submit</button>
+        <div class="result" id="quizResult"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 AgriConnect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function calculateScore() {
+      let score = 0;
+      for (let i = 1; i <= 10; i++) {
+        const answer = document.querySelector(`input[name="q${i}"]:checked`);
+        if (answer) score += parseInt(answer.value);
+      }
+
+      let result = "";
+      if (score < 4) {
+        result = "😂 Bro/Sis, try IT job maybe? Farming may not be your field!";
+      } else if (score < 8) {
+        result = "🙂 Not bad! But still need some learning before plowing ahead!";
+      } else {
+        result = "💪 You're totally ready to start your farming journey!";
+      }
+
+      document.getElementById("quizResult").innerText = result;
+    }
+  </script>
+</body>
+</html>
